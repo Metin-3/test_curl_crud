@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CRUD API practice lab">
+  <title>CRUD API Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">C</span><div><strong>CRUD Lab</strong><small>HTTP practice environment</small></div></div>
+    <span class="status"><i></i> API online</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow">WEB SECURITY PRACTICE</div>
+      <h1>Manage your <span>resources.</span></h1>
+      <p>Create, read, update and delete records. Use the interface or send HTTP requests with <code>curl</code>.</p>
+      <div class="method-row">
+        <span class="method get">GET</span><span class="method post">POST</span>
+        <span class="method put">PUT</span><span class="method patch">PATCH</span>
+        <span class="method delete">DELETE</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Resources</h2><p id="record-count">Loading records…</p></div>
+        <button class="button secondary" id="refresh-btn" type="button">↻ Refresh</button>
+      </div>
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="Search by name or description…" aria-label="Search records">
+        <button class="button secondary" id="search-btn" type="button">Search</button>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <div id="items-list" class="items-list"><div class="empty">Loading…</div></div>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="panel-heading">
+        <div><h2 id="form-title">Create a resource</h2><p>Fields marked with * are required.</p></div>
+        <span class="form-tag" id="form-mode">POST</span>
+      </div>
+      <form id="item-form">
+        <input type="hidden" id="item-id">
+        <label>Name *<input id="name" name="name" minlength="2" maxlength="80" required placeholder="e.g. Test resource"></label>
+        <label>Description *<textarea id="description" name="description" rows="3" maxlength="500" required placeholder="Short description…"></textarea></label>
+        <label>Price *<input id="price" name="price" type="number" min="0" step="0.01" required placeholder="10.50"></label>
+        <div class="form-actions">
+          <button class="button primary" id="submit-btn" type="submit">Create resource</button>
+          <button class="button secondary hidden" id="cancel-btn" type="button">Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="api-note">
+      <strong>API base:</strong> <code>/api/items</code>
+      <span>Tip: use DevTools → Network to inspect requests and responses.</span>
+    </section>
+    <footer>CRUD Lab · Built for authorized learning and local testing</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
